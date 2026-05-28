@@ -4,6 +4,7 @@ import { Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { CursorGlow } from "@/components/shared/cursor-glow";
 import "./globals.css";
 
 const inter = Inter({
@@ -20,11 +21,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "FinTrack — Personalized Expense Tracker",
+    default: "FinTrack | AI-Powered Personal Finance & Budgeting",
     template: "%s | FinTrack",
   },
   description:
-    "AI-powered personal finance dashboard. Track expenses, sync bank accounts, and get personalized financial coaching based on the 50/30/20 rule.",
+    "Take control of your money with FinTrack. AI-driven insights, automatic categorization, and modern 50/30/20 budgeting for Indian users.",
   keywords: [
     "expense tracker",
     "personal finance",
@@ -76,6 +77,7 @@ export default function RootLayout({
           disableTransitionOnChange={false}
         >
           <TooltipProvider>
+            <CursorGlow />
             {children}
             <Toaster richColors position="top-right" />
           </TooltipProvider>

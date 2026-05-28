@@ -12,7 +12,11 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-4 overflow-hidden rounded-xl bg-card py-4 text-sm text-card-foreground ring-1 ring-foreground/10 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        "group/card flex flex-col gap-4 overflow-hidden rounded-[24px] backdrop-blur-xl md:backdrop-blur-2xl py-4 text-sm text-card-foreground transition-all duration-500 ease-out hover:-translate-y-1 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-[24px] *:[img:last-child]:rounded-b-[24px]",
+        /* Light mode premium glass */
+        "bg-white/30 border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.1),inset_0_1px_0_0_rgba(255,255,255,1)] hover:bg-white/40 hover:shadow-[0_12px_40px_rgba(20,184,166,0.2)] hover:border-teal-200",
+        /* Dark mode preserving existing design */
+        "dark:bg-black/40 dark:border-teal-500/20 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1),0_0_15px_rgba(20,184,166,0.4)] dark:hover:shadow-[0_0_20px_rgba(20,184,166,0.6)] dark:hover:border-teal-500/40 dark:hover:bg-black/50",
         className
       )}
       {...props}

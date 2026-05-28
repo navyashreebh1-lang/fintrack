@@ -31,7 +31,7 @@ export default function AuthLayout({
       </div>
 
       {/* Right form panel */}
-      <div className="flex flex-1 flex-col items-center justify-center px-6 py-12 bg-background">
+      <div className="flex flex-1 flex-col items-center justify-center px-6 py-12 bg-transparent">
         <div className="w-full max-w-md">{children}</div>
       </div>
     </div>

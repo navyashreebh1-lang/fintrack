@@ -8,7 +8,6 @@ import { z } from "zod";
 
 export const signupSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
-  fullName: z.string().min(2, "Name must be at least 2 characters").max(100),
 });
 
 export const verifyOtpSchema = z.object({
@@ -26,7 +25,7 @@ export const createAccountSchema = z.object({
   name: z.string().min(1, "Account name is required").max(100),
   type: z.enum(["checking", "savings", "credit", "investment", "other"]),
   currentBalance: z.number().default(0),
-  currencyCode: z.string().length(3).default("USD"),
+  currencyCode: z.string().length(3).default("INR"),
 });
 
 // ---- Category Schemas ----
@@ -62,7 +61,7 @@ export const createTransactionSchema = z.object({
   name: z.string().min(1, "Transaction name is required").max(200),
   merchantName: z.string().max(200).nullable().optional(),
   amount: z.number(),
-  currencyCode: z.string().length(3).default("USD"),
+  currencyCode: z.string().length(3).default("INR"),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Must be YYYY-MM-DD format"),
   notes: z.string().max(500).nullable().optional(),
 });
@@ -77,10 +76,27 @@ export const exchangePlaidTokenSchema = z.object({
   institutionName: z.string().min(1),
 });
 
-// ---- Stripe Schemas ----
 
-export const createCheckoutSchema = z.object({
-  priceId: z.string().min(1),
+// ---- CSV Import Schemas ----
+
+export const csvTransactionRowSchema = z.object({
+  name: z.string().min(1, "Transaction name is required").max(200),
+  merchantName: z.string().max(200).nullable().optional(),
+  amount: z.number(),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Must be YYYY-MM-DD format"),
+  category: z.string().max(100).nullable().optional(),
+  notes: z.string().max(500).nullable().optional(),
+});
+
+export const csvImportSchema = z.object({
+  accountId: z.string().uuid().nullable().optional(),
+  transactions: z.array(csvTransactionRowSchema).min(1, "At least one transaction is required").max(500, "Maximum 500 transactions per import"),
+});
+
+// ---- Seed Demo Schemas ----
+
+export const seedDemoSchema = z.object({
+  action: z.enum(["seed", "clear"]),
 });
 
 // ---- AI Chat Schemas ----
@@ -103,5 +119,8 @@ export type UpdateBudgetInput = z.infer<typeof updateBudgetSchema>;
 export type CreateTransactionInput = z.infer<typeof createTransactionSchema>;
 export type UpdateTransactionInput = z.infer<typeof updateTransactionSchema>;
 export type ExchangePlaidTokenInput = z.infer<typeof exchangePlaidTokenSchema>;
-export type CreateCheckoutInput = z.infer<typeof createCheckoutSchema>;
+
+export type CsvTransactionRow = z.infer<typeof csvTransactionRowSchema>;
+export type CsvImportInput = z.infer<typeof csvImportSchema>;
+export type SeedDemoInput = z.infer<typeof seedDemoSchema>;
 export type ChatMessageInput = z.infer<typeof chatMessageSchema>;

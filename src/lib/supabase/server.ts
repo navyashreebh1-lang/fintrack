@@ -6,7 +6,11 @@ export async function createClient() {
   const cookieStore = await cookies();
   const { supabaseUrl, supabaseAnonKey } = getPublicEnv();
 
-  return createServerClient(supabaseUrl, supabaseAnonKey, {
+  // Provide dummy values to prevent build errors when env vars are missing
+  const url = supabaseUrl || "https://dummy-project.supabase.co";
+  const key = supabaseAnonKey || "dummy-anon-key";
+
+  return createServerClient(url, key, {
     cookies: {
       getAll() {
         return cookieStore.getAll();

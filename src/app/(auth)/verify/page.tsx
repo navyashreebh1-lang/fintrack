@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Wallet } from "lucide-react";
+import { VerifyForm } from "@/components/auth/verify-form";
 
 export const metadata: Metadata = {
   title: "Verify Email",
@@ -27,10 +28,7 @@ export default function VerifyPage() {
         </p>
       </div>
 
-      {/* OTP verification will be implemented in Phase 4 */}
-      <div className="rounded-xl border border-dashed border-border/60 bg-muted/20 p-8 text-center text-sm text-muted-foreground">
-        OTP Verification — coming in Phase 4
-      </div>
+      <VerifyForm />
     </div>
   );
 }

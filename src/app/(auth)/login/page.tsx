@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Wallet } from "lucide-react";
+import { LoginForm } from "@/components/auth/login-form";
 
 export const metadata: Metadata = {
   title: "Log In",
@@ -20,23 +21,14 @@ export default function LoginPage() {
       </Link>
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Sign in or create an account</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Enter your email to sign in to your account.
+          Enter your email to receive a secure login code.
         </p>
       </div>
 
-      {/* Login form will be implemented in Phase 4 */}
-      <div className="rounded-xl border border-dashed border-border/60 bg-muted/20 p-8 text-center text-sm text-muted-foreground">
-        Login form — coming in Phase 4
-      </div>
+      <LoginForm />
 
-      <p className="text-center text-sm text-muted-foreground">
-        Don&apos;t have an account?{" "}
-        <Link href="/signup" className="font-medium text-emerald-600 dark:text-emerald-400 hover:underline">
-          Sign up
-        </Link>
-      </p>
     </div>
   );
 }

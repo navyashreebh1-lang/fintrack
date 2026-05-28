@@ -37,9 +37,6 @@ export default function LandingPage() {
             <a href="#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               Features
             </a>
-            <a href="#pricing" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-              Pricing
-            </a>
             <a href="#security" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               Security
             </a>
@@ -158,19 +155,19 @@ export default function LandingPage() {
                 {/* Stat Cards Row */}
                 <div className="col-span-3 rounded-xl bg-gradient-to-br from-emerald-500/10 to-emerald-600/5 dark:from-emerald-500/15 dark:to-emerald-600/10 border border-emerald-500/10 p-4">
                   <div className="text-xs text-muted-foreground mb-1">Total Balance</div>
-                  <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">$24,580</div>
+                  <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">₹12,50,000</div>
                   <div className="text-xs text-emerald-600/70 dark:text-emerald-400/70 mt-1 flex items-center gap-1">
                     <TrendingUp className="h-3 w-3" /> +12.5%
                   </div>
                 </div>
                 <div className="col-span-3 rounded-xl bg-muted/30 border border-border/40 p-4">
                   <div className="text-xs text-muted-foreground mb-1">Monthly Income</div>
-                  <div className="text-xl font-bold">$6,200</div>
-                  <div className="text-xs text-muted-foreground mt-1">+$200 vs last</div>
+                  <div className="text-xl font-bold">₹1,50,000</div>
+                  <div className="text-xs text-muted-foreground mt-1">+₹20,000 vs last</div>
                 </div>
                 <div className="col-span-3 rounded-xl bg-muted/30 border border-border/40 p-4">
                   <div className="text-xs text-muted-foreground mb-1">Expenses</div>
-                  <div className="text-xl font-bold">$3,847</div>
+                  <div className="text-xl font-bold">₹45,000</div>
                   <div className="text-xs text-red-500 mt-1">62% of income</div>
                 </div>
                 <div className="col-span-3 rounded-xl bg-muted/30 border border-border/40 p-4">
@@ -278,90 +275,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ===== PRICING SECTION ===== */}
-      <section id="pricing" className="py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="text-center mb-16">
-            <Badge
-              variant="outline"
-              className="mb-4 px-3 py-1 text-sm border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30"
-            >
-              Pricing
-            </Badge>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Simple, transparent pricing
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground max-w-xl mx-auto">
-              Start free, upgrade when you&apos;re ready for AI-powered insights.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {/* Free Tier */}
-            <Card className="border-border/50 bg-card/60 backdrop-blur-sm">
-              <CardContent className="p-8">
-                <h3 className="text-xl font-semibold">Free</h3>
-                <div className="mt-4 flex items-baseline gap-1">
-                  <span className="text-4xl font-bold">$0</span>
-                  <span className="text-muted-foreground">/month</span>
-                </div>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  Perfect for getting started with expense tracking.
-                </p>
-                <ul className="mt-8 space-y-3">
-                  {freeTierFeatures.map((f) => (
-                    <li key={f} className="flex items-center gap-2 text-sm">
-                      <div className="h-5 w-5 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                        <Zap className="h-3 w-3 text-emerald-500" />
-                      </div>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/signup" className="block mt-8">
-                  <Button variant="outline" className="w-full">
-                    Get Started Free
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Premium Tier */}
-            <Card className="relative border-emerald-500/30 bg-card/80 backdrop-blur-sm shadow-xl shadow-emerald-500/5">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                <Badge className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white border-0 shadow-lg px-4">
-                  Most Popular
-                </Badge>
-              </div>
-              <CardContent className="p-8">
-                <h3 className="text-xl font-semibold">Premium</h3>
-                <div className="mt-4 flex items-baseline gap-1">
-                  <span className="text-4xl font-bold">$9</span>
-                  <span className="text-muted-foreground">/month</span>
-                </div>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  Unlock AI coaching and unlimited bank connections.
-                </p>
-                <ul className="mt-8 space-y-3">
-                  {premiumTierFeatures.map((f) => (
-                    <li key={f} className="flex items-center gap-2 text-sm">
-                      <div className="h-5 w-5 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                        <Sparkles className="h-3 w-3 text-emerald-500" />
-                      </div>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/signup?plan=premium" className="block mt-8">
-                  <Button className="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/25">
-                    Start Premium Trial
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
 
       {/* ===== SECURITY SECTION ===== */}
       <section id="security" className="py-24 bg-muted/30">
@@ -443,12 +357,7 @@ const features = [
       "Visualize monthly trends, category breakdowns, net worth progression, and savings rates with rich charts.",
     icon: <BarChart3 className="h-6 w-6" />,
   },
-  {
-    title: "Subscription Billing",
-    description:
-      "Upgrade to Premium through secure Stripe checkout for AI coaching and unlimited bank connections.",
-    icon: <CreditCard className="h-6 w-6" />,
-  },
+
   {
     title: "Real-time Analytics",
     description:
@@ -457,22 +366,6 @@ const features = [
   },
 ];
 
-const freeTierFeatures = [
-  "Dashboard with basic analytics",
-  "Manual transaction entry",
-  "1 bank account connection",
-  "3 budget categories",
-  "Light & dark themes",
-];
-
-const premiumTierFeatures = [
-  "Everything in Free",
-  "AI Financial Coach (Claude-powered)",
-  "Unlimited bank connections",
-  "Unlimited budget categories",
-  "CSV/PDF data export",
-  "Priority support",
-];
 
 const securityFeatures = [
   {

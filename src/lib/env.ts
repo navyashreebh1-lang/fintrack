@@ -11,8 +11,6 @@ const serverOnlyEnvVars = {
   PLAID_CLIENT_ID: process.env.PLAID_CLIENT_ID,
   PLAID_SECRET: process.env.PLAID_SECRET,
   PLAID_ENV: process.env.PLAID_ENV,
-  STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
-  STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
   ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
 } as const;
 
@@ -21,7 +19,6 @@ export function getPublicEnv() {
     supabaseUrl: requiredEnvVars.NEXT_PUBLIC_SUPABASE_URL ?? "",
     supabaseAnonKey: requiredEnvVars.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
     appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
-    stripePublishableKey: process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? "",
   };
 }
 
@@ -32,8 +29,6 @@ export function getServerEnv() {
     plaidClientId: serverOnlyEnvVars.PLAID_CLIENT_ID ?? "",
     plaidSecret: serverOnlyEnvVars.PLAID_SECRET ?? "",
     plaidEnv: (serverOnlyEnvVars.PLAID_ENV ?? "sandbox") as "sandbox" | "development" | "production",
-    stripeSecretKey: serverOnlyEnvVars.STRIPE_SECRET_KEY ?? "",
-    stripeWebhookSecret: serverOnlyEnvVars.STRIPE_WEBHOOK_SECRET ?? "",
     anthropicApiKey: serverOnlyEnvVars.ANTHROPIC_API_KEY ?? "",
   };
 }

@@ -9,13 +9,12 @@ export interface Profile {
   email: string;
   full_name: string | null;
   avatar_url: string | null;
-  subscription_tier: SubscriptionTier;
-  stripe_customer_id: string | null;
+
   created_at: string;
   updated_at: string;
 }
 
-export type SubscriptionTier = "free" | "premium";
+
 
 export interface Account {
   id: string;
